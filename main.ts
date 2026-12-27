@@ -3,8 +3,7 @@
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
-  console.log(basename(path), writeFileSync(path.split('in').join('out'), readFileSync(path)
-    .map((line) => line^32&26/(33|64-line))));
+  console.log(basename(path), writeFileSync(path.split('in').join('out'), readFileSync(path).map((line) => line^32&26/(64-line^32& line))));
 }
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
